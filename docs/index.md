@@ -108,7 +108,7 @@ To examine whether the relationship between comment length and annotation diffic
 
 **Robustness across measures.** This pattern is consistent with our findings for strict disagreement and direction conflict. Although the three measures capture different aspects of annotation difficulty, all show a positive relationship with comment length. Because all three come from the same annotation process, we read this as consistency across measures rather than independent validation.
 
-## Sensitivity check: Excluding unclear comments
+#### Sensitivity check: Excluding unclear comments
 
 To examine whether the relationship between comment length and escalation is driven by comments explicitly marked as unclear, we repeat the analysis after excluding comments with at least one unclear annotation. This removes 2,584 comments (4.7%) and leaves 52,661 comments.
 
