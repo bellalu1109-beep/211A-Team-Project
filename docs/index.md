@@ -26,7 +26,7 @@ The dataset comes in two versions:
 - **Raw**: one row per rater per comment (211,225 annotations). This keeps each rater's individual choices, so we use it to measure disagreement.
 - **Simplified**: one row per comment, keeping only emotions selected by at least two raters. We use these consensus labels only to assign each comment an emotion category.
 
-**Annotation process.** Each comment was first labeled by three raters. If no two of them agreed on any emotion, two more raters were added. Five-rater comments are therefore already cases of severe disagreement, so we analyze 3-rater and 5-rater comments separately rather than pooling them.
+**Annotation process.** Each comment was first labeled by three raters. If no two of them agreed on any emotion, two more raters were added. Escalation therefore marks disagreement among the first three raters, not necessarily final disagreement, so we treat it as a proxy for initial annotation difficulty and analyze 3-rater and 5-rater comments separately rather than pooling them.
 
 **Sample.** We keep comments with 3 raters (37,335) or 5 raters (17,910), for 55,245 comments. We exclude 2,766 comments (4.8%) with 1, 2, or 4 raters, which the documentation does not explain.
 
@@ -47,7 +47,7 @@ The unit of analysis is one comment. We group comments by word count and by cons
 |---|---|---|
 | Strict disagreement | At least two raters chose different sets of emotion labels. | Comments with exactly three raters |
 | Direction conflict | One rater selected at least one positive label and no negative labels, while another selected at least one negative label and no positive labels. | Comments with exactly three raters |
-| Escalation | The comment received five ratings. | Comments with exactly three or five raters |
+| Escalation | The comment received five ratings because the first three raters agreed on no emotion. We treat this as a proxy for initial annotation difficulty. | Comments with exactly three or five raters |
 
 In the sensitivity checks, we exclude the entire comment if any rater marked it very unclear and recalculate the rate within each length group. The exploratory text analysis compares average TF-IDF weights by escalation status within one length group. The analysis notebooks are linked under [Reproducibility](#reproducibility).
 
@@ -104,28 +104,26 @@ To examine whether the relationship between comment length and annotation diffic
 
 ![Escalation rate by comment length](escalation_by_length.png)
 
-**Longer comments are more likely to require additional annotation.** The escalation rate increases from 28.7% in the shortest group to 35.0% in the longest group, a difference of 6.4 percentage points. However, the increase becomes smaller after 13 words, suggesting that length alone cannot fully explain annotation difficulty.
+**Longer comments are more likely to require additional annotation.** The escalation rate increases from 28.7% in the shortest group to 35.0% in the longest group, a difference of 6.3 percentage points. However, the increase levels off after 13 words (34.6% vs. 35.0%), so the association with length appears weaker among longer comments.
 
-**Robustness across measures.** This pattern is consistent with our findings for strict disagreement and direction conflict. Although the three measures capture different aspects of annotation difficulty, all show a positive relationship with comment length. This provides additional support for our main finding.
+**Robustness across measures.** This pattern is consistent with our findings for strict disagreement and direction conflict. Although the three measures capture different aspects of annotation difficulty, all show a positive relationship with comment length. Because all three come from the same annotation process, we read this as consistency across measures rather than independent validation.
 
-#### Sensitivity check: excluding unclear comments
+## Sensitivity check: Excluding unclear comments
 
-To examine whether the length pattern is driven by comments that raters explicitly marked as unclear, we repeat the escalation analysis after excluding 2,584 comments with at least one unclear annotation. The remaining sample contains 52,661 comments.
+To examine whether the relationship between comment length and escalation is driven by comments explicitly marked as unclear, we repeat the analysis after excluding comments with at least one unclear annotation. This removes 2,584 comments (4.7%) and leaves 52,661 comments.
 
-| Comment length | Full sample | Excluding unclear comments |
+| Comment length | Full sample | Excluding unclear |
 |---|---:|---:|
 | 1–7 words | 28.7% | 26.3% |
 | 8–12 words | 31.6% | 30.3% |
 | 13–18 words | 34.6% | 33.0% |
 | 19+ words | 35.0% | 33.4% |
 
-<!--
-![Escalation rates with and without unclear comments](assets/escalation_sensitivity.png)
--->
+![Escalation rates with and without unclear comments](escalation_sensitivity.png)
 
-**The length pattern remains after excluding unclear comments.** Although escalation rates decrease across all four length groups, the positive relationship remains. The difference between the shortest and longest groups increases slightly from 6.4 to 7.1 percentage points. This suggests that comments explicitly marked as unclear do not fully account for the observed relationship.
+**The relationship between comment length and escalation remains consistent after excluding unclear comments.** Although escalation rates decrease across all four length groups, longer comments remain more likely to receive additional annotation. The gap between the shortest and longest groups increases slightly, from 6.36 to 7.09 percentage points.
 
-**Caveats.** Escalation is an indirect measure of annotation difficulty and depends on the dataset's annotation procedure. Five-rater comments also have more opportunities to receive an unclear annotation, so excluding these comments may affect the two groups differently. These checks provide descriptive evidence of robustness, rather than independent validation or evidence of causality.
+**Caveats.** Five-rater comments have more opportunities to receive an unclear annotation. This sensitivity check suggests that the observed length pattern is not solely driven by explicitly unclear comments, but it does not establish causality or provide independent validation.
 
 #### Exploratory text analysis
 
@@ -135,7 +133,7 @@ We use term frequency–inverse document frequency (TF-IDF) to represent each co
 
 ![Distinctive words by escalation status](escalation_tfidf.png)
 
-**Word choice may also be associated with annotation difficulty.** Words such as "bad," "weird," "think," and "like" receive higher average TF-IDF weights in escalated comments, while words such as "thanks," "love," "great," and "thank" receive higher weights in non-escalated comments.
+**Word choice may also be associated with annotation difficulty.** Words such as "bad," "weird," "think," and "like" receive higher average TF-IDF weights in escalated comments, while words such as "thanks," "love," "great," and "thank" receive higher weights in non-escalated comments. This partly reflects that positive comments are less often escalated (Finding 1).
 
 One possible explanation is that direct expressions of gratitude or positive emotion are easier to interpret, while evaluative or context-dependent language may allow for multiple emotional interpretations.
 
@@ -143,7 +141,7 @@ One possible explanation is that direct expressions of gratitude or positive emo
 
 ### Finding 4: Positive–negative conflict and sensitivity to unclear ratings
 
-**Phase 2 baseline.** Jingyi Lu’s Phase 2 analysis examined positive–negative conflict among 37,335 comments with exactly three raters. The conflict rate increased across the four length groups, from **2.85%** for comments of 1–7 words to **6.38%** for comments of 19–33 words.
+**Checkpoint 2 baseline.** Jingyi Lu’s Checkpoint 2 analysis examined positive–negative conflict among 37,335 comments with exactly three raters. The conflict rate increased across the four length groups, from **2.85%** for comments of 1–7 words to **6.38%** for comments of 19–33 words.
 
 **Sensitivity check.** Xinxue Gao repeated the analysis after excluding 845 comments that at least one of their three raters marked as very unclear. Among the 36,490 remaining comments, the conflict rate still rose across all four length groups, from **2.95%** in the shortest group to **6.44%** in the longest. Excluding unclear ratings changed the rate in each group by less than 0.11 percentage points.
 
@@ -154,8 +152,9 @@ One possible explanation is that direct expressions of gratitude or positive emo
 ## Interpretation and limitations
 
 - **Strongest claim supported:** In this sample, all three measures increased across the comment-length groups. The length pattern remained after excluding unclear comments in both the escalation and direction-conflict analyses.
+- **Second claim supported:** Comments with negative consensus labels show more disagreement than positive ones on all three measures, and this gap is not explained by comment length. Exploratory TF-IDF results suggest that evaluative or context-dependent words are more common in escalated comments, while direct expressions of gratitude are more common in non-escalated ones.
 - **Claim not supported:** These comparisons cannot establish that length causes disagreement. Longer comments may also differ in topic, emotion category, or linguistic complexity.
-- **Important limitations:** Escalation depends on the annotation procedure. The two direct disagreement measures describe the selected subset with exactly three raters. The dataset’s length range and annotation setting limit how broadly the results apply.
+- **Important limitations:** Escalation depends on the annotation procedure. The two direct disagreement measures use only three-rater comments, which exclude the most contested comments (those escalated to five raters), so these rates likely understate disagreement. The dataset’s length range and annotation setting limit how broadly the results apply.
 - **Social-science implications:** Consensus emotion labels can hide differences in what readers take from the same text. Distinguishing differences in specific labels from opposing emotional interpretations helps researchers describe what kind of disagreement they observe.
 
 ## Reproducibility
@@ -163,7 +162,7 @@ One possible explanation is that direct expressions of gratitude or positive emo
 - **Repository:** [211A Team Project](https://github.com/bellalu1109-beep/211A-Team-Project)
 - **Environment:** Run `uv sync --frozen` from the repository folder. The data-preparation notebook also requires DuckDB.
 - **Run order:** Use the committed `data/comments_master.csv`, or start with the first notebook to rebuild it. The three downstream notebooks can be run once the table is available.
-  1. [Data preparation, emotion categories, and Phase 2 direction conflict](https://github.com/bellalu1109-beep/211A-Team-Project/blob/main/notebooks/direction_conflict.ipynb)
+  1. [Data preparation, emotion categories, and Checkpoint 2 direction conflict](https://github.com/bellalu1109-beep/211A-Team-Project/blob/main/notebooks/direction_conflict.ipynb)
   2. [Comment length and strict disagreement](https://github.com/bellalu1109-beep/211A-Team-Project/blob/main/notebooks/length_strict_disagreement.ipynb)
   3. [Escalation and exploratory text analysis](https://github.com/bellalu1109-beep/211A-Team-Project/blob/main/notebooks/escalation_analysis.ipynb)
   4. [Direction conflict sensitivity check and case review](https://github.com/bellalu1109-beep/211A-Team-Project/blob/main/notebooks/direction_conflict_validation.ipynb)
