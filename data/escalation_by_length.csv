@@ -1,0 +1,5 @@
+length_bin,n_comments,n_escalated,escalation_rate
+1-7 words,14532,4168,28.68
+8-12 words,13461,4259,31.64
+13-18 words,14543,5030,34.59
+19+ words,12709,4453,35.04
