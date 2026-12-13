@@ -72,3 +72,7 @@ The first notebook downloads the GoEmotions files and builds the shared table `d
 ## Reference
 
 Demszky, D., Movshovitz-Attias, D., Ko, J., Cowen, A., Nemade, G., & Ravi, S. (2020). [GoEmotions: A Dataset of Fine-Grained Emotions](https://aclanthology.org/2020.acl-main.372/). *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, 4040–4054.
+
+## AI use
+
+Team members used AI assistants to help write and debug code, explain errors, and edit the wording of the website and README. The team ran all analyses, checked results against the source data, and wrote the interpretation.
