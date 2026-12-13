@@ -168,6 +168,10 @@ One possible explanation is that direct expressions of gratitude or positive emo
   4. [Direction conflict sensitivity check and case review](https://github.com/bellalu1109-beep/211A-Team-Project/blob/main/notebooks/direction_conflict_validation.ipynb)
 - **Data access:** The data-preparation notebook links to the raw and simplified files used to build the shared table. [GoEmotions data documentation](https://github.com/google-research/google-research/tree/master/goemotions)
 
+## AI use
+
+Team members used AI assistants to help write and debug code, explain errors, and edit the wording of the website and README. The team ran all analyses, checked results against the source data, and wrote the interpretation.
+
 ## References
 
 Demszky, D., Movshovitz-Attias, D., Ko, J., Cowen, A., Nemade, G., & Ravi, S. (2020). [GoEmotions: A Dataset of Fine-Grained Emotions](https://aclanthology.org/2020.acl-main.372/). *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, 4040–4054.
