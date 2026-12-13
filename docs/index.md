@@ -72,7 +72,7 @@ We assign each comment a category from its consensus labels using the authors' s
 
 **Negative comments are the hardest to agree on.** On all three measures, negative comments show more disagreement than positive ones: 39.4% were escalated to five raters (vs. 26.6% for positive), and 10.2% of three-rater negative comments had one rater read them as positive and another as negative (vs. 5.8%).
 
-**Caveats.** The categories come from consensus labels, which depend on agreement themselves, so the mixed and no-consensus rows are high partly by definition; the main comparison is among the four other categories. Negative comments are only slightly longer than positive ones on average (13.3 vs. 12.5 words), a gap too small to explain the difference in disagreement given the length pattern our team found. This is a descriptive comparison, not a formal control for length.
+**Caveats.** The categories come from consensus labels, which depend on agreement themselves, so the mixed and no-consensus rows are high partly by definition; the main comparison is among the four other categories. Negative comments averaged 13.3 words, compared with 12.5 for positive comments. This comparison did not adjust for comment length.
 
 ### Finding 2: Disagreement by comment length
 
